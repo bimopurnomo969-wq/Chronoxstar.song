@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://api.deezer.com; style-src 'self' 'unsafe-inline'; img-src https: data:; media-src https: blob:; connect-src 'self' https://itunes.apple.com https://api.audius.co https://*.audius.co https://archive.org https://api.jamendo.com https://api.napster.com https://de1.api.radio-browser.info https://lrclib.net https://lyrist.vercel.app https://api.lyrics.ovh https://*.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:,">
+<title>FuwaStream</title>
+<style>
+:root{--p:#121212;--h:#262626;--m:#a7a7a7;--g:#2de28b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#000;color:#fff;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:0;border:0;cursor:pointer}
+input{font:inherit;color:inherit}input[type=range]{accent-color:var(--g)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+#app{display:grid;grid-template:"s m" 1fr "p p" 84px/240px 1fr;gap:8px;height:100%;padding:8px}
+#app.lyr{grid-template:"s m r" 1fr "p p p" 84px/240px 1fr 320px}
+.pn{background:var(--p);border-radius:10px;overflow:auto;min-height:0}
+#side{grid-area:s;padding:18px 12px}#main{grid-area:m}#rt{grid-area:r;display:none;padding:16px}.lyr #rt{display:block}#pl{grid-area:p}
+.lg{font-size:22px;font-weight:800;letter-spacing:-.5px;padding:0 10px 18px}.lg span{color:var(--g)}
+#side nav button{display:flex;gap:12px;width:100%;padding:10px;border-radius:6px;color:var(--m);font-weight:600;text-align:left}
+#side nav button:hover,#side nav button.on{color:#fff}#side nav button.on{background:var(--h)}
+#top{position:sticky;top:0;z-index:5;padding:12px 20px;background:var(--p)}
+#q{width:100%;max-width:420px;background:var(--h);border:0;border-radius:99px;padding:11px 18px}
+#view{padding:4px 20px 24px}
+h1{font-size:30px;margin:12px 0 16px;letter-spacing:-.5px}h2{font-size:20px;margin:22px 0 10px}
+.dim,small{color:var(--m)}.dim{padding:10px 0}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.g{height:78px;border-radius:8px;padding:12px;text-align:left;font-weight:700;font-size:16px;background:hsl(var(--hu) 50% 28%)}.g:hover{background:hsl(var(--hu) 50% 36%)}
+.ch{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.ch button{background:var(--h);padding:6px 14px;border-radius:99px}.ch .on{background:#fff;color:#000}
+#meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-bottom:8px}.ok{color:var(--g)}.bad{color:#ff7a7a}
+.r{display:grid;grid-template-columns:28px 1fr 1fr 34px 34px 44px;gap:12px;align-items:center;padding:6px 10px;border-radius:6px;cursor:pointer}
+.r:hover{background:var(--h)}.r .n{color:var(--m);text-align:center}.now b{color:var(--g)}
+.t2{display:flex;gap:12px;align-items:center;min-width:0}.ti{min-width:0}.ti b,.ti small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al{color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.du{color:var(--m);text-align:right}
+.lk,.qa{font-size:18px;color:var(--m)}.lk.on{color:var(--g)}.lk:hover,.qa:hover{color:#fff}
+.bg{border:1px solid #444;border-radius:4px;padding:0 5px;font-size:11px;margin-right:6px}
+.c{position:relative;flex:none;width:44px;height:44px;border-radius:4px;overflow:hidden;background:hsl(var(--hu) 45% 30%)}
+.c i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:700}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c.sm{width:56px;height:56px}.c.big{width:100%;height:auto;aspect-ratio:1;border-radius:8px;margin-bottom:14px}
+.ky{display:block;width:100%;max-width:420px;margin:6px 0;background:var(--h);border:0;border-radius:6px;padding:10px 14px}.r:focus-visible{outline:2px solid var(--g)}
+.sk i{display:block;height:56px;margin:6px 0;border-radius:6px;background:linear-gradient(90deg,#1c1c1c,#262626,#1c1c1c);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.sk i{animation:none}}
+#pl{display:grid;grid-template-columns:1fr minmax(280px,2fr) 1fr;align-items:center;gap:12px;padding:0 14px;overflow:hidden}
+#np{display:flex;gap:12px;align-items:center;min-width:0;cursor:pointer}
+#ct{display:flex;flex-direction:column;gap:4px}.bn{display:flex;justify-content:center;align-items:center;gap:18px}
+.bn button{font-size:18px;color:var(--m)}.bn button:hover,.bn .on{color:#fff}.bn .on{color:var(--g)}
+.bn .pp{background:#fff;color:#000;width:36px;height:36px;border-radius:50%;font-size:13px}
+.pg{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--m)}.pg input{flex:1}
+#rg{display:flex;gap:10px;align-items:center;justify-content:flex-end}#vo{width:90px}#ly{padding:4px 12px;border-radius:99px;background:var(--h)}
+#lb p{font-size:20px;font-weight:700;color:#777;padding:6px 0;cursor:pointer}#lb p.on{color:#fff}#lb pre{white-space:pre-wrap;font:inherit;line-height:1.7}
+#rt h2{margin:0 0 4px}.cl{display:none;margin-bottom:10px;color:var(--m)}
+.tt{display:grid;grid-template-columns:24px 1fr;gap:2px 10px;padding:8px 10px;border-radius:6px;background:#1a1a1a;margin:6px 0}.tt em{grid-column:2;color:var(--m);font-style:normal;font-size:12px}
+.sc{font-size:24px;font-weight:800;margin:14px 0}.bt{background:var(--g);color:#000;font-weight:700;padding:10px 22px;border-radius:99px}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#fff;color:#000;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){
+#app,#app.lyr{grid-template:"m" 1fr "p" auto "s" 56px/1fr;padding:0;gap:0}.pn{border-radius:0}
+#side{padding:0;overflow:hidden}.lg{display:none}#side nav{display:flex;height:100%}
+#side nav button{flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px;font-size:11px}
+#pl{grid-template-columns:1fr auto;padding:8px 12px}#ct{grid-column:1/-1;order:3}#rg{display:none}
+.r{grid-template-columns:1fr 34px 34px}.r .n,.r .al,.r .du{display:none}
+.lyr #rt{position:fixed;inset:0;z-index:30;background:var(--p);display:block}.cl{display:block}#top{padding:10px 14px}#view{padding:4px 14px 24px}
+}
+</style></head><body>
+<div id="app">
+<aside id="side" class="pn"><div class="lg">Fuwa<span>Stream</span></div>
+<nav><button data-v="home" class="on">⌂ Beranda</button><button data-v="search">⌕ Cari</button><button data-v="liked">♥ Disukai</button><button data-v="recent">◷ Terakhir</button><button data-v="queue">☰ Antrean</button><button data-v="test">✓ Tes API</button></nav></aside>
+<main id="main" class="pn"><div id="top"><input id="q" type="search" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Cari lagu, artis, atau album" aria-label="Cari"></div><div id="view"></div></main>
+<aside id="rt" class="pn"><button class="cl" id="cl">Tutup</button><div id="lh"></div><div id="lb"><p class="dim">Pilih lagu untuk melihat lirik.</p></div></aside>
+<footer id="pl" class="pn"><div id="np"></div>
+<div id="ct"><div class="bn"><button id="sh" title="Acak">⇄</button><button id="pv" title="Sebelumnya">⏮</button><button id="pp" class="pp" title="Putar">▶</button><button id="nx" title="Berikutnya">⏭</button><button id="rp" title="Ulangi">↻</button></div>
+<div class="pg"><span id="tc">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Posisi lagu"><span id="td">0:00</span></div></div>
+<div id="rg"><button id="ly">Lirik</button><button id="mu" title="Bisukan">♪</button><input id="vo" type="range" min="0" max="100" value="80" aria-label="Volume"></div></footer>
+</div><div id="toast"></div>
+<script src="config.js"></script>
+<script src="app.js"></script></body></html>
